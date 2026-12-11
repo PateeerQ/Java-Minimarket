@@ -5,7 +5,7 @@ package com.project.app.minimarket_app;
  * @author Pateeer
  */
 public class PenjualanMember implements Transaksi {
-    private static final double PERSEN_DISKON = 0.10; // diskon member 10%
+    private static final double PERSEN_DISKON = 0.10; // diskon member 10% ?? bebas atur rubah disini aja
     private final String kodeMember;
 
     public PenjualanMember(String kodeMember) {
@@ -19,6 +19,11 @@ public class PenjualanMember implements Transaksi {
     @Override
     public String getJudul() {
         return "PENJUALAN MEMBER";
+    }
+
+    @Override
+    public String getStatusMember() {
+        return "MEMBER";
     }
 
     @Override
