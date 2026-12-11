@@ -25,6 +25,7 @@ public class Minimarket_app {
             System.out.println("=== Pilih menu ===");
             System.out.println("1. Input Data");
             System.out.println("2. Transaksi Penjualan");
+            System.out.print("Masukkan Nomor Menu: ");
 
             switch(input.nextInt())
             {
@@ -48,10 +49,10 @@ public class Minimarket_app {
         Barang item = new Barang();
         
         System.out.println("=== INPUT DATA BARANG ===");
-        System.out.print("ID Barang\t\t: ");
+        System.out.print("ID Barang\t: ");
         item.setIdBarang(input.nextLine().trim());
         
-        System.out.print("Nama Barang\t\t: ");
+        System.out.print("Nama Barang\t: ");
         item.setNamaBarang(input.nextLine().trim());
         
         System.out.print("Harga\t\t: ");
