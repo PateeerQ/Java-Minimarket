@@ -14,36 +14,37 @@ import java.util.Scanner;
 
 public class Minimarket_app {
 
-    public static boolean main() {
+    public static void main(String[] args) {
         Connection conn = KoneksiDB.getConnection();
         
         if (conn == null) {
             System.out.println("[Connection] Lost");
-            return false;
-        }
-        
-        Scanner input = new Scanner(System.in);
-        
-        System.out.println("=== Pilih menu ===");
-        System.out.println("1. Input Data");
-        System.out.println("2. Transaksi Penjualan");
-        
-        switch(input.nextInt())
-        {
-            case 1:
+        } else {
+            Scanner input = new Scanner(System.in);
+
+            System.out.println("=== Pilih menu ===");
+            System.out.println("1. Input Data");
+            System.out.println("2. Transaksi Penjualan");
+
+            switch(input.nextInt())
             {
-                return Input(conn, input);
-            }
-            case 2:
-            {
-                return Transaksi(conn, input);
+                case 1:
+                {
+                    Input(conn, input);
+                    break;
+                }
+                case 2:
+                {
+                    Transaksi(conn, input);
+                    break;
+                }
             }
         }
-        return true;
     }
     
     public static boolean Input(Connection conn, Scanner input)
     {
+        input.nextLine();
         Barang item = new Barang();
         
         System.out.println("=== INPUT DATA BARANG ===");
@@ -69,12 +70,13 @@ public class Minimarket_app {
             p.setDouble(3, item.getHarga());
             p.setInt(4, item.getStok());
             p.execute();
+            success = true;
         } catch (SQLException err) {
             System.out.println("[ERROR] " + err);
         } finally {
             if (success) {
                 System.out.println("Data berhasil di simpan!\n\n");
-                main();
+                main(null);
             }
         }
         return true;
@@ -82,6 +84,7 @@ public class Minimarket_app {
     
     public static boolean Transaksi(Connection conn, Scanner input)
     {
+        input.nextLine();
         System.out.println("=== TRANSAKSI PENJUALAN ===");
         System.out.print("Kode Member (kosong jika non-member): ");
         String kodeMember = input.nextLine().trim();
