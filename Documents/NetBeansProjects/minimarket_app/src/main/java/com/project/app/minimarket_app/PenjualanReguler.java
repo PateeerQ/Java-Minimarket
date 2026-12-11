@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.project.app.minimarket_app;
 
 /**
@@ -9,9 +5,14 @@ package com.project.app.minimarket_app;
  * @author Pateeer
  */
 public class PenjualanReguler implements Transaksi {
+
     @Override
-    public void prosesTransaksi() {
-        System.out.println("=== PENJUALAN REGULER ===");
-        // proses penjualan biasa
+    public String getJudul() {
+        return "PENJUALAN REGULER";
+    }
+
+    @Override
+    public double hitungDiskon(double total) {
+        return 0; // non-member tidak dapat diskon
     }
 }
