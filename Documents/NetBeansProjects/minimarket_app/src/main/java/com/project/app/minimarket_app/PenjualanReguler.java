@@ -12,6 +12,11 @@ public class PenjualanReguler implements Transaksi {
     }
 
     @Override
+    public String getStatusMember() {
+        return "REGULER";
+    }
+
+    @Override
     public double hitungDiskon(double total) {
         return 0; // non-member tidak dapat diskon
     }
