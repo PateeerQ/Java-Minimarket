@@ -25,6 +25,7 @@ public class Minimarket_app {
             System.out.println("=== Pilih menu ===");
             System.out.println("1. Input Data");
             System.out.println("2. Transaksi Penjualan");
+            System.out.print("Pilih Nomor Menu: ");
 
             switch(input.nextInt())
             {
@@ -48,10 +49,10 @@ public class Minimarket_app {
         Barang item = new Barang();
         
         System.out.println("=== INPUT DATA BARANG ===");
-        System.out.print("ID Barang\t\t: ");
+        System.out.print("ID Barang\t: ");
         item.setIdBarang(input.nextLine().trim());
         
-        System.out.print("Nama Barang\t\t: ");
+        System.out.print("Nama Barang\t: ");
         item.setNamaBarang(input.nextLine().trim());
         
         System.out.print("Harga\t\t: ");
@@ -99,7 +100,7 @@ public class Minimarket_app {
         try (Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery("SELECT * FROM barang")) {
             while (rs.next()) {
-                System.out.printf("%s %-20s Rp %,.0f (stok: %d)%n",
+                System.out.printf("%s - %-20s Rp %,.0f (stok: %d)%n",
                     rs.getString("id_barang"), 
                     rs.getString("nama_barang"),
                     rs.getDouble("harga"), 
@@ -163,15 +164,24 @@ public class Minimarket_app {
 
         String tanggal = java.time.LocalDateTime.now()
                 .format(java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
+        
+        String no_trx = String.format("TRS%2d", (int)(Math.random() * (999 - 1 + 1)) + 1);
+        
         System.out.println("\n=== STRUK TRANSAKSI ===");
+        System.out.println("No. Transaksi\t\t: " + no_trx);
         System.out.println("Tanggal\t\t: " + tanggal);
-        if (isMember) System.out.println("Member\t\t: " + kodeMember);
+        
+        if (isMember) 
+            System.out.println("Member\t\t: " + kodeMember);
+        
         System.out.print(daftarItem);
         System.out.printf("Total\t\t: Rp %,.0f%n", total);
         System.out.printf("Diskon\t\t: Rp %,.0f%n", diskon);
         System.out.printf("Bayar\t\t: Rp %,.0f%n", bayar);
         System.out.println("Metode\t\t: " + metode);
         System.out.println("Terima Kasih :)");
+        
+
         return true;
     }
 }
